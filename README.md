@@ -1,63 +1,36 @@
-# Next.js, Clerk, TursoDB & Drizzle Starter Template
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-This is a basic template for a Next.js application using Clerk for authentication, TursoDB for the database, and Drizzle as the ORM.
+## Getting Started
 
-It's configured with a specific authentication flow:
-1.  **Public:** Users land on the root page (`/`).
-2.  **Sign Up:** After signing up with Clerk, the middleware detects they don't have a user record in the DB.
-3.  **Onboarding:** Users are redirected to (`/onboarding`) to complete their profile (e.g., add a name).
-4.  **Dashboard:** Once onboarded, users are redirected to their private (`/dashboard`) page.
-5.  **Sign In:** Existing, onboarded users are sent directly to (`/dashboard`).
+First, run the development server:
 
-## Setup Instructions
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
 
-### Step 1: Set Up Clerk
-1.  Go to the [Clerk Dashboard](https://dashboard.clerk.com/) and create a new application.
-2.  Select "Next.js" as the framework.
-3.  Copy your **Publishable key** and **Secret key**.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-### Step 2: Set Up TursoDB
-1.  Install the Turso CLI: `curl -sSfL https://get.tur.so/install.sh | bash`
-2.  Sign up or log in: `turso auth login`
-3.  Create a new database: `turso db create your-db-name`
-4.  Get the database URL: `turso db show your-db-name` (Copy the "url" value).
-5.  Get an auth token for the database: `turso db tokens create your-db-name` (Copy the token).
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-### Step 3: Project Configuration
-1.  Clone this repository.
-2.  Install the dependencies:
-    ```bash
-    npm install
-    ```
-3.  Create an environment file by copying the example:
-4.  Edit `.env.local` and add all your keys from Clerk and Turso.
+## Learn More
 
-# Clerk Authentication
-# Get these from your Clerk dashboard
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_...
-CLERK_SECRET_KEY=sk_...
+To learn more about Next.js, take a look at the following resources:
 
-# TursoDB (via LibSQL)
-# Get these from the Turso CLI
-TURSO_DATABASE_URL=libsql://your-db-name-your-org.turso.io
-TURSO_AUTH_TOKEN=your-long-auth-token
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-### Step 4: Database Schema
-1.  This project uses DrizzleORM. The schema is defined in `lib/schema.ts`.
-2.  Push the schema to your TursoDB database by running:
-    ```bash
-    npm run db:push
-    ```
-3.  (Optional) You can browse your database using Drizzle Studio:
-    ```bash
-    npm run db:studio
-    ```
+## Deploy on Vercel
 
-### Step 5: Run the Project
-1.  Start the development server:
-    ```bash
-    npm run dev
-    ```
-2.  Open [http://localhost:3000](http://localhost:3000) and sign up to test the onboarding flow.
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

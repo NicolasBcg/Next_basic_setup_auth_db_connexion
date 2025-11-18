@@ -1,9 +1,9 @@
 // /lib/db.ts
-import { createClient } from '@libsql/client';
-import { drizzle } from 'drizzle-orm/libsql';
+import { createClient } from "@libsql/client";
+import { drizzle } from "drizzle-orm/libsql";
 
 if (!process.env.TURSO_DATABASE_URL || !process.env.TURSO_AUTH_TOKEN) {
-  throw new Error('Missing Turso environment variables');
+  throw new Error("Missing Turso environment variables");
 }
 
 const client = createClient({

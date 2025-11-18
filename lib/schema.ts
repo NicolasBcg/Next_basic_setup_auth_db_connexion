@@ -1,13 +1,11 @@
-import { sqliteTable, text, integer } from 'drizzle-orm/sqlite-core';
-import { sql } from 'drizzle-orm';
+import { sqliteTable, integer, text , real} from "drizzle-orm/sqlite-core";
+import { sql } from "drizzle-orm";
 
-// This is the simple "User" table you requested.
-// We use the Clerk user ID as the primary key.
-export const users = sqliteTable('users', {
-  id: text('id').primaryKey(), // Clerk User ID
-  email: text('email').notNull().unique(),
-  name: text('name'),
-  createdAt: integer('created_at').default(sql`unixepoch()`),
+export const site_users = sqliteTable("site_users", {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    name: text("name").notNull(),
+    clerkId: text("clerk_id").notNull(),
+    features: text("features"), 
+    createdAt: integer("created_at").default(sql`unixepoch()`),
 });
 
-// You can add more tables here as your app grows
