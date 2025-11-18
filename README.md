@@ -1,36 +1,117 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Next.js Free Stack Starter 🚀
 
-## Getting Started
+A robust, modern, and 100% free starting point for building web applications. This template integrates authentication, database storage, and modern styling, allowing you to focus on building features rather than configuring infrastructure.
 
-First, run the development server:
+🛠 Tech Stack
 
-```bash
+Framework: Next.js 15 (App Router)
+
+Language: TypeScript
+
+Authentication: Clerk (Free tier supports 10,000 monthly active users)
+
+Database: Turso (SQLite over HTTP, generous free tier)
+
+ORM: Drizzle ORM (Lightweight and type-safe)
+
+Styling: Tailwind CSS
+
+Icons: Lucide React
+
+✨ Features
+
+Secure Authentication: Pre-configured middleware and user management with Clerk.
+
+Database Ready: Drizzle ORM setup with SQLite schema and Turso connection.
+
+Onboarding Flow: A built-in flow to capture user details after sign-up and store them in your database.
+
+Protected Routes: Middleware configured to redirect unauthenticated users.
+
+Type Safety: Full TypeScript support from the frontend to the database.
+
+🚀 Getting Started
+
+1. Clone & Install
+
+git clone <your-repo-url>
+cd <your-project-name>
+npm install
+
+
+2. Environment Variables
+
+Create a .env.local file in the root of your project and add the following keys.
+
+For Clerk (Authentication):
+Retrieve these from your Clerk Dashboard.
+
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_...
+CLERK_SECRET_KEY=sk_test_...
+NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
+NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up
+
+
+For Turso (Database):
+Retrieve these from your Turso Dashboard or via the CLI.
+
+TURSO_DATABASE_URL=libsql://<your-db-name>-<your-username>.turso.io
+TURSO_AUTH_TOKEN=...
+
+
+3. Database Setup
+
+This project uses Drizzle ORM. You need to push your schema to the Turso database.
+
+# Generate migration files (if configured in package.json scripts) or push directly
+npx drizzle-kit push
+
+
+Note: If you haven't set up a drizzle.config.ts yet, ensure your lib/db.ts and lib/schema.ts are correctly pointed to.
+
+4. Run the Development Server
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open http://localhost:3000 with your browser to see the result.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+📂 Project Structure
 
-## Learn More
+/app: Contains the application routes.
 
-To learn more about Next.js, take a look at the following resources:
+page.tsx: The landing page.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+/onboarding: Form for new users to enter details.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+/user_section: Protected dashboard displaying user data.
 
-## Deploy on Vercel
+/api/onboarding: API route handling database insertions.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+/lib: Backend utilities.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+db.ts: Database connection client.
+
+schema.ts: Drizzle database schema definitions.
+
+middleware.ts: Clerk authentication middleware to protect routes.
+
+🛡️ Authentication Flow
+
+User lands on /.
+
+User signs up via Clerk.
+
+Middleware detects a new user (or logic redirects them) to /onboarding.
+
+User fills out the form -> Data saved to Turso -> Redirect to /user_section.
+
+Subsequent logins redirect straight to /user_section (based on your middleware logic).
+
+🤝 Contributing
+
+Feel free to fork this repository and submit pull requests to improve the starter template.
+
+📄 License
+
+This project is open source and available under the MIT License.
